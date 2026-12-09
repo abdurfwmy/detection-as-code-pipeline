@@ -1,0 +1,20 @@
+id: DF-008
+title: User added to local Administrators group
+description: Event 4732 where the target group is Administrators, a privilege escalation or persistence step.
+level: high
+tags: [attack.persistence, attack.privilege_escalation, attack.t1098]
+logsource: {product: windows, service: security}
+detection:
+  selection:
+    EventID: 4732
+    TargetUserName: Administrators
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives: [Helpdesk onboarding; verify against a ticket.]
+tests:
+  should_match:
+    - {EventID: 4732, TargetUserName: Administrators, SubjectUserName: bob, MemberSid: 'S-1-5-21-1-1-1-1105'}
+  should_not_match:
+    - {EventID: 4732, TargetUserName: 'Remote Desktop Users', SubjectUserName: bob}
+    - {EventID: 4732, TargetUserName: Administrators, SubjectUserName: 'WS01$'}

@@ -1,0 +1,23 @@
+id: DF-002
+title: Suspicious process access to LSASS
+description: A process opened LSASS memory with rights typical of credential dumping (Mimikatz style).
+level: critical
+tags: [attack.credential_access, attack.t1003.001]
+logsource: {category: process_access}
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains: ['0x1010', '0x1410', '0x1fffff', '0x143a']
+  filter_system:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Program Files\Windows Defender\'
+  condition: selection and not filter_system
+falsepositives: [EDR and backup agents may read LSASS; allow-list their paths.]
+tests:
+  should_match:
+    - {EventID: 10, SourceImage: 'C:\Users\Public\mimi.exe', TargetImage: 'C:\Windows\System32\lsass.exe', GrantedAccess: '0x1010'}
+  should_not_match:
+    - {EventID: 10, SourceImage: 'C:\Windows\System32\svchost.exe', TargetImage: 'C:\Windows\System32\lsass.exe', GrantedAccess: '0x1010'}
+    - {EventID: 10, SourceImage: 'C:\Users\Public\tool.exe', TargetImage: 'C:\Windows\System32\notepad.exe', GrantedAccess: '0x1010'}

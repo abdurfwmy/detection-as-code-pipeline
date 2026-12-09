@@ -1,0 +1,21 @@
+id: DF-007
+title: Windows event log cleared
+description: Security log cleared (event 1102) or another log cleared (event 104), used to hide activity.
+level: high
+tags: [attack.defense_evasion, attack.t1070.001]
+logsource: {product: windows, service: security}
+detection:
+  selection_security:
+    EventID: 1102
+  selection_system:
+    EventID: 104
+    Channel: System
+  condition: selection_security or selection_system
+falsepositives: [Planned log maintenance; confirm with the change record.]
+tests:
+  should_match:
+    - {EventID: 1102, Channel: Security, SubjectUserName: admin}
+    - {EventID: 104, Channel: System, UserName: admin}
+  should_not_match:
+    - {EventID: 4624, Channel: Security}
+    - {EventID: 104, Channel: Application}

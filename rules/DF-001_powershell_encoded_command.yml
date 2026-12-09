@@ -1,0 +1,21 @@
+id: DF-001
+title: PowerShell with encoded command
+description: PowerShell launched with an encoded command, often used to hide malicious scripts.
+level: high
+tags: [attack.execution, attack.t1059.001, attack.defense_evasion, attack.t1027]
+logsource: {category: process_creation}
+detection:
+  selection_img:
+    Image|endswith: ['\powershell.exe', '\pwsh.exe']
+  selection_flag:
+    CommandLine|contains: [' -enc ', ' -encodedcommand ', ' -e ']
+  filter_known_tool:
+    ParentImage|endswith: '\ccmexec.exe'
+  condition: selection_img and selection_flag and not filter_known_tool
+falsepositives: [Some management tools use encoded commands; allow-list by parent process.]
+tests:
+  should_match:
+    - {EventID: 1, Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe', CommandLine: 'powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoA', ParentImage: 'C:\Windows\System32\cmd.exe'}
+  should_not_match:
+    - {EventID: 1, Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe', CommandLine: 'powershell.exe Get-ChildItem C:\Users', ParentImage: 'C:\Windows\explorer.exe'}
+    - {EventID: 1, Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe', CommandLine: 'powershell.exe -enc AAAA', ParentImage: 'C:\Windows\CCM\ccmexec.exe'}

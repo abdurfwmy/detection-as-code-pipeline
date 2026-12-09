@@ -1,0 +1,19 @@
+name: detection-ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pytest
+      - name: Validate rules
+        run: python -m detectforge validate rules
+      - name: Run each rule's own test cases
+        run: python -m detectforge test rules
+      - name: Replay sample logs
+        run: python -m detectforge scan rules samples/attack_scenario.jsonl
+      - name: Unit tests
+        run: python -m pytest -q

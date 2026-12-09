@@ -1,0 +1,15 @@
+{"EventID": 1, "Image": "C:\\Windows\\explorer.exe", "CommandLine": "explorer.exe", "ParentImage": "C:\\Windows\\System32\\userinit.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE", "CommandLine": "\"EXCEL.EXE\" budget.xlsx", "ParentImage": "C:\\Windows\\explorer.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe Get-Service", "ParentImage": "C:\\Windows\\explorer.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -enc AAAA", "ParentImage": "C:\\Windows\\CCM\\ccmexec.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /query /fo LIST", "ParentImage": "C:\\Windows\\explorer.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\schtasks.exe", "CommandLine": "schtasks /create /tn Backup /tr \"C:\\Program Files\\Backup\\run.exe\" /sc daily", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Computer": "FS01"}
+{"EventID": 10, "SourceImage": "C:\\Windows\\System32\\svchost.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1010", "Computer": "WS02"}
+{"EventID": 10, "SourceImage": "C:\\Program Files\\Windows Defender\\MsMpEng.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1410", "Computer": "WS02"}
+{"EventID": 4624, "Channel": "Security", "TargetUserName": "alice", "LogonType": "2", "Computer": "WS02"}
+{"EventID": 4732, "Channel": "Security", "TargetUserName": "Remote Desktop Users", "SubjectUserName": "helpdesk", "Computer": "FS01"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\certutil.exe", "CommandLine": "certutil -store my", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Computer": "FS01"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin list shadows", "ParentImage": "C:\\Windows\\System32\\cmd.exe", "Computer": "FS01"}
+{"EventID": 104, "Channel": "Application", "UserName": "alice", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\whoami.exe", "CommandLine": "whoami", "ParentImage": "C:\\Windows\\explorer.exe", "Computer": "WS02"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\mshta.exe", "CommandLine": "mshta C:\\Tools\\inventory.hta", "ParentImage": "C:\\Windows\\explorer.exe", "Computer": "WS02"}
